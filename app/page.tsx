@@ -154,10 +154,10 @@ export default function Home() {
           <>
             <div className="mt-12 flex flex-wrap justify-center gap-2">
               {["HSTS", "CSP", "X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy", "Permissions-Policy", "COOP", "Cookies"].map(
-                (h) => (
+                (h, i) => (
                   <span
                     key={h}
-                    className="rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300"
+                    className={`header-pill fade-in-up stagger-${(i % 4) + 1} rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700 dark:border-indigo-900 dark:bg-indigo-950 dark:text-indigo-300`}
                   >
                     {h}
                   </span>
@@ -170,9 +170,9 @@ export default function Home() {
                 { step: "1", title: "Enter your URL", desc: "Paste any website URL — we handle the rest." },
                 { step: "2", title: "We scan headers", desc: "We fetch your HTTP response headers and analyze each one." },
                 { step: "3", title: "Get your report", desc: "See your score out of 100 with specific fixes for every issue." },
-              ].map((s) => (
-                <div key={s.step} className="flex flex-col items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-5 text-center dark:border-indigo-900/50 dark:bg-indigo-950/30">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white dark:bg-indigo-500">{s.step}</span>
+              ].map((s, i) => (
+                <div key={s.step} className={`hover-card fade-in-up stagger-${i + 1} flex flex-col items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-5 text-center shadow-sm dark:border-indigo-900/50 dark:bg-indigo-950/30`}>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white shadow-md shadow-indigo-200 dark:bg-indigo-500 dark:shadow-indigo-950/50">{s.step}</span>
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{s.title}</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{s.desc}</p>
                 </div>

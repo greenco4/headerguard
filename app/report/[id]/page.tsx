@@ -75,12 +75,21 @@ function ScoreBadge({ score }: { score: number }) {
         ? "score-glow-amber"
         : "score-glow-red";
 
+  const grade =
+    score >= 90 ? "A+" : score >= 80 ? "A" : score >= 70 ? "B" : score >= 50 ? "C" : "F";
+
+  const isHighScore = score >= 80;
+
   return (
-    <div
-      className={`flex h-28 w-28 flex-col items-center justify-center rounded-2xl ring-2 ${ring} ${bg} ${glow}`}
-    >
-      <span className={`text-4xl font-extrabold tabular-nums ${color}`}>{score}</span>
-      <span className="text-xs font-medium text-slate-500 dark:text-slate-400">/100</span>
+    <div className="flex flex-col items-center gap-2">
+      <div
+        className={`relative flex h-32 w-32 flex-col items-center justify-center rounded-2xl ring-2 ${ring} ${bg} ${glow} transition-transform hover:scale-105`}
+      >
+        {isHighScore && <div className="score-shimmer absolute inset-0 rounded-2xl" />}
+        <span className={`relative text-4xl font-extrabold tabular-nums ${color}`}>{score}</span>
+        <span className="relative text-xs font-medium text-slate-500 dark:text-slate-400">/100</span>
+      </div>
+      <span className={`text-lg font-bold ${color}`}>{grade}</span>
     </div>
   );
 }
@@ -129,7 +138,7 @@ function RuleItem({ rule }: { rule: RuleResult }) {
         : "border-red-100 dark:border-red-900/30";
 
   return (
-    <div className={`flex flex-col gap-1.5 rounded-xl border ${borderColor} bg-white p-4 dark:bg-slate-900`}>
+    <div className={`flex flex-col gap-1.5 rounded-xl border ${borderColor} bg-white p-4 shadow-sm transition-shadow hover:shadow-md dark:bg-slate-900`}>
       <div className="flex items-center gap-2.5">
         <StatusIcon status={rule.status} />
         <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
@@ -308,7 +317,7 @@ export default async function ReportPage({
             Score Breakdown
           </h2>
           {scoring.categories.map((cat) => (
-            <div key={cat.category} className="category-card flex flex-col gap-3 rounded-xl border border-indigo-100 p-4 dark:border-indigo-900/30">
+            <div key={cat.category} className="category-card hover-card flex flex-col gap-3 rounded-xl border border-indigo-100 p-4 shadow-sm dark:border-indigo-900/30">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <CategoryIcon category={cat.category} />
