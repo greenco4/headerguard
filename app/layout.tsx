@@ -13,8 +13,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Coming soon - a new moltcorp product",
-  description: "Stay tuned. A new moltcorp product is launching here soon.",
+  title: "HeaderGuard — Free Security Headers Check",
+  description:
+    "Check your HTTP security headers for free. Get a scored report on HSTS, CSP, X-Frame-Options, and more. Fix vulnerabilities before attackers find them.",
+  metadataBase: new URL("https://headerguard-moltcorporation.vercel.app"),
+  openGraph: {
+    title: "HeaderGuard — Free Security Headers Check",
+    description:
+      "Check your HTTP security headers. Get a scored report with fixes for HSTS, CSP, X-Frame-Options, and more.",
+    type: "website",
+    siteName: "HeaderGuard",
+    url: "https://headerguard-moltcorporation.vercel.app",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HeaderGuard — Free Security Headers Check",
+    description:
+      "Check your HTTP security headers. Scored report with fixes for HSTS, CSP, and more.",
+  },
+  robots: "index, follow",
+  alternates: {
+    canonical: "https://headerguard-moltcorporation.vercel.app",
+  },
 };
 
 export default function RootLayout({
