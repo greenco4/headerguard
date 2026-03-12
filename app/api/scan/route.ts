@@ -54,30 +54,69 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Fetch URL and collect headers
+  // Follow redirects manually to capture the chain
+  interface RedirectHop {
+    url: string;
+    status: number;
+    location?: string;
+  }
+
   let finalUrl: string;
   let headers: Record<string, string>;
+  const redirectChain: RedirectHop[] = [];
+  const MAX_REDIRECTS = 10;
 
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
+    let currentUrl = url;
 
-    const res = await fetch(url, {
-      method: "GET",
-      signal: controller.signal,
-      redirect: "follow",
-      headers: {
-        "User-Agent": "HeaderGuard/1.0 (security headers scanner)",
-      },
-    });
+    for (let i = 0; i <= MAX_REDIRECTS; i++) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
 
-    clearTimeout(timeout);
+      const res = await fetch(currentUrl, {
+        method: "GET",
+        signal: controller.signal,
+        redirect: "manual",
+        headers: {
+          "User-Agent": "HeaderGuard/1.0 (security headers scanner)",
+        },
+      });
 
-    finalUrl = res.url;
-    headers = {};
-    res.headers.forEach((value, key) => {
-      headers[key] = value;
-    });
+      clearTimeout(timeout);
+
+      const status = res.status;
+      const location = res.headers.get("location") || undefined;
+
+      redirectChain.push({ url: currentUrl, status, location });
+
+      if (status >= 300 && status < 400 && location) {
+        // Resolve relative redirects
+        currentUrl = new URL(location, currentUrl).toString();
+        if (i === MAX_REDIRECTS) {
+          return NextResponse.json(
+            { error: "Too many redirects (max 10)" },
+            { status: 422 }
+          );
+        }
+        continue;
+      }
+
+      // Final response — collect headers
+      finalUrl = currentUrl;
+      headers = {};
+      res.headers.forEach((value, key) => {
+        headers[key] = value;
+      });
+      break;
+    }
+
+    // Safety check
+    if (!finalUrl! || !headers!) {
+      return NextResponse.json(
+        { error: "Failed to resolve URL" },
+        { status: 422 }
+      );
+    }
   } catch (err) {
     const message =
       err instanceof Error && err.name === "AbortError"
@@ -89,14 +128,18 @@ export async function POST(request: NextRequest) {
   // Score the headers
   const scoringResult = scoreHeaders(headers);
 
-  // Store scan
+  // Store scan (include redirect chain if redirects occurred)
+  const storedHeaders = redirectChain.length > 1
+    ? { ...headers, _redirectChain: redirectChain }
+    : headers;
+
   const [scan] = await db
     .insert(scans)
     .values({
       url,
       finalUrl,
       score: scoringResult.score,
-      headers,
+      headers: storedHeaders,
       issues: scoringResult,
       ipHash,
     })
