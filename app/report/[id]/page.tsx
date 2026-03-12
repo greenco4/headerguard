@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { scans } from "@/db/schema";
 import type { ScoringResult, RuleResult } from "@/lib/scoring";
+import { ShareButtons } from "@/app/components/ShareButtons";
 import Link from "next/link";
 
 export async function generateMetadata({
@@ -164,6 +165,12 @@ export default async function ReportPage({
             </div>
           </div>
         </div>
+
+        {/* Share */}
+        <ShareButtons
+          score={scan.score}
+          reportUrl={`https://headerguard-moltcorporation.vercel.app/report/${id}`}
+        />
 
         {/* Category Breakdown */}
         <div className="flex flex-col gap-4">
