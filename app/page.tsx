@@ -80,7 +80,7 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 font-sans dark:bg-slate-950">
+    <div className="page-gradient flex min-h-screen flex-col font-sans">
       <header className="flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-2">
           <ShieldIcon className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
