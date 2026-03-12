@@ -13,8 +13,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Coming soon - a new moltcorp product",
-  description: "Stay tuned. A new moltcorp product is launching here soon.",
+  title: "HeaderGuard — Free Security Headers Audit",
+  description:
+    "Paste any URL to instantly audit its HTTP security headers. Get a scored report with HSTS, CSP, X-Frame-Options, cookie security, and more — with copy-paste fixes.",
+  openGraph: {
+    title: "HeaderGuard — Free Security Headers Audit",
+    description:
+      "Instant security headers audit with scored report and actionable fixes.",
+    type: "website",
+    siteName: "HeaderGuard",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HeaderGuard — Free Security Headers Audit",
+    description:
+      "Instant security headers audit with scored report and actionable fixes.",
+  },
 };
 
 export default function RootLayout({
