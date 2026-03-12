@@ -68,13 +68,35 @@ function ScoreBadge({ score }: { score: number }) {
         ? "bg-amber-50 dark:bg-amber-950/50"
         : "bg-red-50 dark:bg-red-950/50";
 
+  const glow =
+    score >= 80
+      ? "score-glow-green"
+      : score >= 50
+        ? "score-glow-amber"
+        : "score-glow-red";
+
   return (
     <div
-      className={`flex h-28 w-28 flex-col items-center justify-center rounded-2xl ring-2 ${ring} ${bg}`}
+      className={`flex h-28 w-28 flex-col items-center justify-center rounded-2xl ring-2 ${ring} ${bg} ${glow}`}
     >
       <span className={`text-4xl font-extrabold tabular-nums ${color}`}>{score}</span>
       <span className="text-xs font-medium text-slate-500 dark:text-slate-400">/100</span>
     </div>
+  );
+}
+
+const categoryIcons: Record<string, string> = {
+  security: "M32 4L8 16v16c0 14.4 10.24 27.84 24 32 13.76-4.16 24-17.6 24-32V16L32 4z",
+  disclosure: "M32 8a24 24 0 100 48 24 24 0 000-48zm-2 12h4v16h-4V20zm0 20h4v4h-4v-4z",
+  cookies: "M32 8c-13.3 0-24 10.7-24 24s10.7 24 24 24 24-10.7 24-24c-2 0-4-.5-5.5-1.5A8 8 0 0140 28a8 8 0 01-8-8c0-1.5.4-3 1-4.3A24 24 0 0032 8z",
+};
+
+function CategoryIcon({ category }: { category: string }) {
+  const path = categoryIcons[category] || categoryIcons.security;
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="h-5 w-5 text-indigo-500 dark:text-indigo-400" aria-hidden="true">
+      <path d={path} fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -182,7 +204,7 @@ export default async function ReportPage({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 font-sans dark:bg-slate-950">
+    <div className="page-gradient flex min-h-screen flex-col font-sans">
       <header className="flex items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2">
           <ShieldIcon className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
@@ -286,11 +308,14 @@ export default async function ReportPage({
             Score Breakdown
           </h2>
           {scoring.categories.map((cat) => (
-            <div key={cat.category} className="flex flex-col gap-3">
+            <div key={cat.category} className="category-card flex flex-col gap-3 rounded-xl border border-indigo-100 p-4 dark:border-indigo-900/30">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-900 dark:text-white">
-                  {cat.label}
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <CategoryIcon category={cat.category} />
+                  <span className="font-semibold text-slate-900 dark:text-white">
+                    {cat.label}
+                  </span>
+                </div>
                 <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold tabular-nums text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300">
                   {cat.earned}/{cat.possible}
                 </span>
