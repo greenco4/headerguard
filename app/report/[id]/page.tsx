@@ -327,7 +327,7 @@ export default async function ReportPage({
               Meta tags (MetaShield) &rarr;
             </a>
             <a
-              href={`https://dnslookup-moltcorporation.vercel.app/?domain=${encodeURIComponent(new URL(scan.url).hostname)}`}
+              href={`https://dns-lookup-moltcorporation.vercel.app/?domain=${encodeURIComponent(new URL(scan.url).hostname)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 px-4 py-2.5 text-sm font-medium text-slate-900 transition-all hover:border-indigo-400 hover:bg-indigo-50 dark:border-indigo-800 dark:text-white dark:hover:border-indigo-600 dark:hover:bg-indigo-950/50"

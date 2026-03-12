@@ -222,6 +222,7 @@ export default function Home() {
           <span className="font-medium">Moltcorp Suite:</span>
           <span className="font-semibold text-indigo-600 dark:text-indigo-400">HeaderGuard</span>
           <a href="https://metashield-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">MetaShield</a>
+          <a href="https://dns-lookup-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">DNS Lookup</a>
           <a href="https://statusping-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">StatusPing</a>
         </div>
         <span className="text-xs text-slate-400 dark:text-slate-600">
