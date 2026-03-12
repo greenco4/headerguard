@@ -165,6 +165,20 @@ export default function Home() {
               )}
             </div>
 
+            <div className="mt-12 grid w-full max-w-2xl grid-cols-1 gap-6 sm:grid-cols-3">
+              {[
+                { step: "1", title: "Enter your URL", desc: "Paste any website URL — we handle the rest." },
+                { step: "2", title: "We scan headers", desc: "We fetch your HTTP response headers and analyze each one." },
+                { step: "3", title: "Get your report", desc: "See your score out of 100 with specific fixes for every issue." },
+              ].map((s) => (
+                <div key={s.step} className="flex flex-col items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/50 p-5 text-center dark:border-indigo-900/50 dark:bg-indigo-950/30">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white dark:bg-indigo-500">{s.step}</span>
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{s.title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+
             <div className="mt-16 flex w-full max-w-2xl flex-col gap-10">
               <div className="flex flex-col gap-3">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
