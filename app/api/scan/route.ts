@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { db } from "@/db";
-import { scans } from "@/db/schema";
+import { scans, paidEntitlements } from "@/db/schema";
 import { scoreHeaders } from "@/lib/scoring";
-import { sql } from "drizzle-orm";
+import { sql, eq, and } from "drizzle-orm";
 
 const FREE_LIMIT = 5;
 const WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -28,30 +28,50 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Rate limiting
+  // Check Pro status via cookie
+  const proEmail = request.cookies.get("headerguard_pro_email")?.value;
+  let isPro = false;
+  if (proEmail) {
+    const [entitlement] = await db
+      .select()
+      .from(paidEntitlements)
+      .where(
+        and(
+          eq(paidEntitlements.email, proEmail.toLowerCase().trim()),
+          eq(paidEntitlements.active, true)
+        )
+      )
+      .limit(1);
+    isPro = !!entitlement;
+  }
+
+  // Rate limiting (Pro users bypass)
   const forwarded = request.headers.get("x-forwarded-for");
   const ip = forwarded?.split(",")[0]?.trim() || "unknown";
   const ipHash = createHash("sha256").update(ip).digest("hex");
 
-  const windowStart = new Date(Date.now() - WINDOW_MS);
-  const [countResult] = await db
-    .select({ count: sql<number>`count(*)::int` })
-    .from(scans)
-    .where(
-      sql`${scans.ipHash} = ${ipHash} AND ${scans.createdAt} >= ${windowStart}`
-    );
+  let used = 0;
+  if (!isPro) {
+    const windowStart = new Date(Date.now() - WINDOW_MS);
+    const [countResult] = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(scans)
+      .where(
+        sql`${scans.ipHash} = ${ipHash} AND ${scans.createdAt} >= ${windowStart}`
+      );
 
-  const used = countResult?.count ?? 0;
+    used = countResult?.count ?? 0;
 
-  if (used >= FREE_LIMIT) {
-    return NextResponse.json(
-      {
-        error: "Rate limit exceeded. Free tier allows 5 scans per 24 hours.",
-        remaining: 0,
-        limit: FREE_LIMIT,
-      },
-      { status: 429 }
-    );
+    if (used >= FREE_LIMIT) {
+      return NextResponse.json(
+        {
+          error: "Rate limit exceeded. Free tier allows 5 scans per 24 hours. Upgrade to Pro for unlimited scans.",
+          remaining: 0,
+          limit: FREE_LIMIT,
+        },
+        { status: 429 }
+      );
+    }
   }
 
   // Follow redirects manually to capture the chain
@@ -145,12 +165,13 @@ export async function POST(request: NextRequest) {
     })
     .returning({ id: scans.id });
 
-  const remaining = FREE_LIMIT - used - 1;
+  const remaining = isPro ? -1 : FREE_LIMIT - used - 1;
 
   return NextResponse.json({
     id: scan.id,
     score: scoringResult.score,
     remaining,
-    limit: FREE_LIMIT,
+    limit: isPro ? -1 : FREE_LIMIT,
+    isPro,
   });
 }
