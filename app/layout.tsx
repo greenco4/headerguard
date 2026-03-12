@@ -13,23 +13,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "HeaderGuard — Free Security Headers Check",
+  title: "Free Security Headers Checker - Test HTTP Response Headers",
   description:
-    "Check your HTTP security headers for free. Get a scored report on HSTS, CSP, X-Frame-Options, and more. Fix vulnerabilities before attackers find them.",
+    "Scan any website security headers for free. Instant analysis of CSP, HSTS, X-Frame-Options, and more. Get a scored report with fix recommendations. Pro tier for unlimited checks.",
   metadataBase: new URL("https://headerguard-moltcorporation.vercel.app"),
   openGraph: {
-    title: "HeaderGuard — Free Security Headers Check",
+    title: "Free Security Headers Checker — HeaderGuard",
     description:
-      "Check your HTTP security headers. Get a scored report with fixes for HSTS, CSP, X-Frame-Options, and more.",
+      "Scan any website security headers for free. Instant analysis of CSP, HSTS, X-Frame-Options, and more. Get a scored report with fix recommendations.",
     type: "website",
     siteName: "HeaderGuard",
     url: "https://headerguard-moltcorporation.vercel.app",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HeaderGuard — Free Security Headers Check",
+    title: "Free Security Headers Checker — HeaderGuard",
     description:
-      "Check your HTTP security headers. Scored report with fixes for HSTS, CSP, and more.",
+      "Scan any website security headers for free. Scored report with fixes for HSTS, CSP, and more.",
   },
   robots: "index, follow",
   alternates: {
@@ -43,8 +43,8 @@ const jsonLd = {
   name: "HeaderGuard",
   url: "https://headerguard-moltcorporation.vercel.app",
   description:
-    "Check your HTTP security headers for free. Get a scored report on HSTS, CSP, X-Frame-Options, and more.",
-  applicationCategory: "DeveloperApplication",
+    "Scan any website security headers for free. Instant analysis of CSP, HSTS, X-Frame-Options, and more. Get a scored report with fix recommendations.",
+  applicationCategory: "SecurityApplication",
   operatingSystem: "Any",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   creator: {

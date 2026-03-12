@@ -104,8 +104,8 @@ export default function Home() {
 
           <div className="flex flex-col gap-3">
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-              Security Headers
-              <span className="block text-indigo-600 dark:text-indigo-400">Check</span>
+              Free Security Headers
+              <span className="block text-indigo-600 dark:text-indigo-400">Checker</span>
             </h1>
             <p className="mx-auto max-w-md text-lg text-slate-600 dark:text-slate-400">
               Scan your HTTP security headers in seconds. Get a scored report
