@@ -118,7 +118,22 @@ export default async function ReportPage({
   }
 
   const scoring = scan.issues as unknown as ScoringResult;
-  const headers = scan.headers as Record<string, string>;
+  const rawHeaders = scan.headers as Record<string, unknown>;
+
+  // Extract redirect chain if present
+  interface RedirectHop {
+    url: string;
+    status: number;
+    location?: string;
+  }
+  const redirectChain = (rawHeaders._redirectChain as RedirectHop[] | undefined) || [];
+  // Filter out the internal _redirectChain key from displayed headers
+  const headers: Record<string, string> = {};
+  for (const [key, value] of Object.entries(rawHeaders)) {
+    if (key !== "_redirectChain") {
+      headers[key] = String(value);
+    }
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-50 font-sans dark:bg-black">
@@ -165,6 +180,47 @@ export default async function ReportPage({
             </div>
           </div>
         </div>
+
+        {/* Redirect Chain */}
+        {redirectChain.length > 1 && (
+          <div className="flex flex-col gap-2">
+            <h2 className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              Redirect Chain ({redirectChain.length} hops)
+            </h2>
+            <div className="flex flex-col gap-0 rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+              {redirectChain.map((hop, i) => {
+                const isLast = i === redirectChain.length - 1;
+                const statusColor =
+                  hop.status >= 300 && hop.status < 400
+                    ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
+                    : hop.status >= 200 && hop.status < 300
+                      ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+                      : "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300";
+
+                return (
+                  <div
+                    key={i}
+                    className={`flex items-center gap-3 px-4 py-2.5 ${!isLast ? "border-b border-zinc-100 dark:border-zinc-800" : ""}`}
+                  >
+                    <span
+                      className={`inline-flex rounded px-1.5 py-0.5 font-mono text-xs font-medium ${statusColor}`}
+                    >
+                      {hop.status}
+                    </span>
+                    <span className="truncate font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                      {hop.url}
+                    </span>
+                    {!isLast && (
+                      <span className="ml-auto text-xs text-zinc-400 dark:text-zinc-500">
+                        &rarr;
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Share */}
         <ShareButtons
