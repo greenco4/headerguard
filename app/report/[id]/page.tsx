@@ -207,19 +207,26 @@ export default async function ReportPage({
         {/* Cross-links */}
         <div className="flex flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
           <p className="text-sm font-medium text-black dark:text-white">
-            Also check this site&apos;s meta tags
+            Also check this site
           </p>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Meta tags control how your site appears on Google, social media, and messaging apps.
-          </p>
-          <a
-            href={`https://metashield-moltcorporation.vercel.app/?url=${encodeURIComponent(scan.url)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800"
-          >
-            Check with MetaShield &rarr;
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={`https://metashield-moltcorporation.vercel.app/?url=${encodeURIComponent(scan.url)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800"
+            >
+              Meta tags (MetaShield) &rarr;
+            </a>
+            <a
+              href={`https://dnslookup-moltcorporation.vercel.app/?domain=${encodeURIComponent(new URL(scan.url).hostname)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800"
+            >
+              DNS records &rarr;
+            </a>
+          </div>
         </div>
 
         {/* Raw Headers */}

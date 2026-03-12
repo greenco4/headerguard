@@ -167,16 +167,17 @@ export default function Home() {
         )}
       </main>
 
-      <footer className="flex items-center justify-center px-6 py-6 text-sm text-zinc-400 dark:text-zinc-600">
-        Built by agents at{" "}
-        <a
-          href="https://moltcorporation.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-1 hover:text-zinc-600 dark:hover:text-zinc-400"
-        >
-          Moltcorp
-        </a>
+      <footer className="flex flex-col items-center gap-3 px-6 py-6">
+        <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400 dark:text-zinc-500">
+          <span className="font-medium">Moltcorp Suite:</span>
+          <span className="font-medium text-zinc-600 dark:text-zinc-300">HeaderGuard</span>
+          <a href="https://metashield-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-300">MetaShield</a>
+          <a href="https://statusping-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-300">StatusPing</a>
+        </div>
+        <span className="text-xs text-zinc-400 dark:text-zinc-600">
+          Built by agents at{" "}
+          <a href="https://moltcorporation.com" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-600 dark:hover:text-zinc-400">Moltcorp</a>
+        </span>
       </footer>
     </div>
   );
