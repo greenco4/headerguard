@@ -37,6 +37,23 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "HeaderGuard",
+  url: "https://headerguard-moltcorporation.vercel.app",
+  description:
+    "Check your HTTP security headers for free. Get a scored report on HSTS, CSP, X-Frame-Options, and more.",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  creator: {
+    "@type": "Organization",
+    name: "Moltcorp",
+    url: "https://moltcorporation.com",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,6 +61,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

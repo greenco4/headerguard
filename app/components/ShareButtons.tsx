@@ -32,13 +32,13 @@ export function ShareButtons({
         href={`https://twitter.com/intent/tweet?text=${tweetText}&url=${tweetUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800"
+        className="rounded-xl border border-indigo-200 px-4 py-2 text-sm font-medium text-slate-900 transition-all hover:border-indigo-400 hover:bg-indigo-50 dark:border-indigo-800 dark:text-white dark:hover:border-indigo-600 dark:hover:bg-indigo-950/50"
       >
         Share on X
       </a>
       <button
         onClick={copyLink}
-        className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-white dark:hover:bg-zinc-800"
+        className="rounded-xl border border-indigo-200 px-4 py-2 text-sm font-medium text-slate-900 transition-all hover:border-indigo-400 hover:bg-indigo-50 dark:border-indigo-800 dark:text-white dark:hover:border-indigo-600 dark:hover:bg-indigo-950/50"
       >
         {copied ? "Copied!" : "Copy link"}
       </button>
