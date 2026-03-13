@@ -35,6 +35,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [isRateLimited, setIsRateLimited] = useState(false);
+  const [upgradeUrl, setUpgradeUrl] = useState("");
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
@@ -71,6 +72,7 @@ export default function Home() {
       if (!res.ok) {
         const data = await res.json().catch(() => null);
         if (res.status === 429) {
+          if (data?.upgradeUrl) setUpgradeUrl(data.upgradeUrl);
           setIsRateLimited(true);
           setLoading(false);
           return;
@@ -183,7 +185,9 @@ export default function Home() {
                   Upgrade to Pro for unlimited scans — no waiting.
                 </p>
                 <a
-                  href="/pricing"
+                  href={upgradeUrl || "/pricing"}
+                  target={upgradeUrl ? "_blank" : undefined}
+                  rel={upgradeUrl ? "noopener noreferrer" : undefined}
                   className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 hover:shadow-indigo-300 dark:bg-indigo-500 dark:shadow-indigo-950/50 dark:hover:bg-indigo-400"
                 >
                   Upgrade to Pro — $5/mo
