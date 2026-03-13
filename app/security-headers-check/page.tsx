@@ -30,11 +30,13 @@ export default function SecurityHeadersCheck() {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isRateLimited, setIsRateLimited] = useState(false);
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    setIsRateLimited(false);
 
     let normalizedUrl = url.trim();
     if (!normalizedUrl) return;
@@ -64,6 +66,9 @@ export default function SecurityHeadersCheck() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
+        if (res.status === 429) {
+          setIsRateLimited(true);
+        }
         throw new Error(data?.error || "Something went wrong. Try again.");
       }
 
@@ -131,8 +136,26 @@ export default function SecurityHeadersCheck() {
               </button>
             </div>
 
-            {error && (
+            {error && !isRateLimited && (
               <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            )}
+
+            {isRateLimited && (
+              <div className="w-full max-w-lg rounded-xl border border-indigo-200 bg-indigo-50/80 p-6 text-center dark:border-indigo-800 dark:bg-indigo-950/40">
+                <p className="text-base font-semibold text-slate-900 dark:text-white">
+                  You&apos;ve used all your free scans for today.
+                </p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  Upgrade to Pro for unlimited scans.
+                </p>
+                <a
+                  href="/pricing"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 hover:shadow-indigo-300 dark:bg-indigo-500 dark:shadow-indigo-950/50 dark:hover:bg-indigo-400"
+                >
+                  Upgrade to Pro
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             )}
           </form>
 

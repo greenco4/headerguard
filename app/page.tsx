@@ -148,17 +148,25 @@ export default function Home() {
               </button>
             </div>
 
-            {error && (
-              <div className="flex flex-col items-center gap-2">
-                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
-                {isRateLimited && (
-                  <a
-                    href="/pricing"
-                    className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500"
-                  >
-                    Upgrade to Pro &rarr;
-                  </a>
-                )}
+            {error && !isRateLimited && (
+              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            )}
+
+            {isRateLimited && (
+              <div className="w-full max-w-lg rounded-xl border border-indigo-200 bg-indigo-50/80 p-6 text-center dark:border-indigo-800 dark:bg-indigo-950/40">
+                <p className="text-base font-semibold text-slate-900 dark:text-white">
+                  You&apos;ve used all your free scans for today.
+                </p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  Upgrade to Pro for unlimited scans.
+                </p>
+                <a
+                  href="/pricing"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 hover:shadow-indigo-300 dark:bg-indigo-500 dark:shadow-indigo-950/50 dark:hover:bg-indigo-400"
+                >
+                  Upgrade to Pro
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
               </div>
             )}
           </form>
