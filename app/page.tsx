@@ -34,11 +34,13 @@ export default function Home() {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isRateLimited, setIsRateLimited] = useState(false);
   const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    setIsRateLimited(false);
 
     let normalizedUrl = url.trim();
     if (!normalizedUrl) return;
@@ -68,6 +70,9 @@ export default function Home() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
+        if (res.status === 429) {
+          setIsRateLimited(true);
+        }
         throw new Error(data?.error || "Something went wrong. Try again.");
       }
 
@@ -136,7 +141,17 @@ export default function Home() {
             </div>
 
             {error && (
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+              <div className="flex flex-col items-center gap-2">
+                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                {isRateLimited && (
+                  <a
+                    href="/pricing"
+                    className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500"
+                  >
+                    Upgrade to Pro &rarr;
+                  </a>
+                )}
+              </div>
             )}
           </form>
 
