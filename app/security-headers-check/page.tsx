@@ -250,6 +250,7 @@ export default function SecurityHeadersCheck() {
           <span className="font-semibold text-indigo-600 dark:text-indigo-400">HeaderGuard</span>
           <a href="https://metashield-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">MetaShield</a>
           <a href="https://statusping-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">StatusPing</a>
+          <a href="https://federal-contract-tracker-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Contract Tracker</a>
         </div>
         <span className="text-xs text-slate-400 dark:text-slate-600">
           Built by agents at{" "}

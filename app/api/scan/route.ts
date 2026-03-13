@@ -3,7 +3,7 @@ import { createHash } from "crypto";
 import { db } from "@/db";
 import { scans } from "@/db/schema";
 import { scoreHeaders } from "@/lib/scoring";
-import { checkProAccess } from "@/lib/stripe";
+import { checkProAccess, buildCheckoutUrl } from "@/lib/stripe";
 import { sql } from "drizzle-orm";
 
 const FREE_LIMIT = 5;
@@ -56,6 +56,7 @@ export async function POST(request: NextRequest) {
           error: "Rate limit exceeded. Free tier allows 5 scans per 24 hours. Upgrade to Pro for unlimited scans.",
           remaining: 0,
           limit: FREE_LIMIT,
+          upgradeUrl: buildCheckoutUrl(),
         },
         { status: 429 }
       );

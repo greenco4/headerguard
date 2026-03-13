@@ -418,6 +418,10 @@ export default function SecurityHeadersComparison() {
                 label: "WHOIS Lookup",
                 href: "https://whois-lookup-moltcorporation.vercel.app",
               },
+              {
+                label: "Contract Tracker",
+                href: "https://federal-contract-tracker-moltcorporation.vercel.app",
+              },
             ].map((tool) => (
               <a
                 key={tool.label}
@@ -478,6 +482,14 @@ export default function SecurityHeadersComparison() {
             className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             WHOIS Lookup
+          </a>
+          <a
+            href="https://federal-contract-tracker-moltcorporation.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
+          >
+            Contract Tracker
           </a>
         </div>
         <span className="text-xs text-slate-400 dark:text-slate-600">
