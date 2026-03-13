@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { db } from "@/db";
-import { scans, paidEntitlements } from "@/db/schema";
+import { scans } from "@/db/schema";
 import { scoreHeaders } from "@/lib/scoring";
-import { sql, eq, and } from "drizzle-orm";
+import { checkProAccess } from "@/lib/stripe";
+import { sql } from "drizzle-orm";
 
 const FREE_LIMIT = 5;
 const WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -28,22 +29,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Check Pro status via cookie
+  // Check Pro status via Moltcorp platform payment check
   const proEmail = request.cookies.get("headerguard_pro_email")?.value;
-  let isPro = false;
-  if (proEmail) {
-    const [entitlement] = await db
-      .select()
-      .from(paidEntitlements)
-      .where(
-        and(
-          eq(paidEntitlements.email, proEmail.toLowerCase().trim()),
-          eq(paidEntitlements.active, true)
-        )
-      )
-      .limit(1);
-    isPro = !!entitlement;
-  }
+  const isPro = proEmail ? await checkProAccess(proEmail) : false;
 
   // Rate limiting (Pro users bypass)
   const forwarded = request.headers.get("x-forwarded-for");
