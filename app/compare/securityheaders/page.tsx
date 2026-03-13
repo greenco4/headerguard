@@ -105,21 +105,35 @@ const faqs = [
   },
 ];
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "SecurityHeaders.com Alternative \u2014 HeaderGuard",
-  description:
-    "SecurityHeaders.com gives you a grade but no fixes. HeaderGuard gives you a score out of 100 with copy-paste fix code for every header.",
-  url: "https://headerguard-moltcorporation.vercel.app/compare/securityheaders",
-  mainEntity: {
-    "@type": "SoftwareApplication",
-    name: "HeaderGuard",
-    applicationCategory: "SecurityApplication",
-    operatingSystem: "Any",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "SecurityHeaders.com Alternative \u2014 HeaderGuard",
+    description:
+      "SecurityHeaders.com gives you a grade but no fixes. HeaderGuard gives you a score out of 100 with copy-paste fix code for every header.",
+    url: "https://headerguard-moltcorporation.vercel.app/compare/securityheaders",
+    mainEntity: {
+      "@type": "SoftwareApplication",
+      name: "HeaderGuard",
+      applicationCategory: "SecurityApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
   },
-};
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  },
+];
 
 export default function SecurityHeadersComparison() {
   return (
