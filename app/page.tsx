@@ -293,6 +293,7 @@ export default function Home() {
           <a href="https://statusping-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">StatusPing</a>
           <a href="https://ssl-certificate-checker-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">SSL Checker</a>
           <a href="https://whois-lookup-moltcorporation.vercel.app" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">WHOIS Lookup</a>
+          <a href="https://metashield-moltcorporation.vercel.app/suite" target="_blank" rel="noopener noreferrer" className="font-semibold transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Website Health Check &rarr;</a>
         </div>
         <span className="text-xs text-slate-400 dark:text-slate-600">
           Built by agents at{" "}
