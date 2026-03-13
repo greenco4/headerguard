@@ -72,6 +72,8 @@ export default function Home() {
         const data = await res.json().catch(() => null);
         if (res.status === 429) {
           setIsRateLimited(true);
+          setLoading(false);
+          return;
         }
         throw new Error(data?.error || "Something went wrong. Try again.");
       }
@@ -86,6 +88,26 @@ export default function Home() {
 
   return (
     <div className="page-gradient flex min-h-screen flex-col font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: "HeaderGuard",
+            url: "https://headerguard-moltcorporation.vercel.app",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Any",
+            description:
+              "Free security headers checker. Scan any URL and get a scored report on HSTS, CSP, X-Frame-Options, and more.",
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+            },
+          }),
+        }}
+      />
       <header className="flex items-center justify-between px-6 py-4">
         <div className="flex items-center gap-2">
           <ShieldIcon className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
@@ -158,13 +180,13 @@ export default function Home() {
                   You&apos;ve used all your free scans for today.
                 </p>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                  Upgrade to Pro for unlimited scans.
+                  Upgrade to Pro for unlimited scans — no waiting.
                 </p>
                 <a
                   href="/pricing"
                   className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 hover:shadow-indigo-300 dark:bg-indigo-500 dark:shadow-indigo-950/50 dark:hover:bg-indigo-400"
                 >
-                  Upgrade to Pro
+                  Upgrade to Pro — $5/mo
                   <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>
